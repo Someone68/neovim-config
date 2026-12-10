@@ -23,5 +23,10 @@ if not pcall(require, "lazy") then
   vim.cmd.quit()
 end
 
+vim.keymap.set("n", "<C-d>", "<C-d>zz")
+vim.keymap.set("n", "<C-u>", "<C-u>zz")
+vim.keymap.set("n", "{", "{zz")
+vim.keymap.set("n", "}", "}zz")
+
 require "lazy_setup"
 require "polish"
