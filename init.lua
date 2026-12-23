@@ -30,3 +30,31 @@ vim.keymap.set("n", "}", "}zz")
 
 require "lazy_setup"
 require "polish"
+
+vim.lsp.config('bacon-ls', {
+  cmd = { 'bacon-ls' },
+  filetypes = { 'rust' },
+  root_markers = { 'Cargo.toml' },
+  init_options = {
+    cargo = { updateOnInsert = true },
+  },
+  on_attach = function(client)
+    vim.diagnostic.config(
+      { update_in_insert = false },
+      vim.lsp.diagnostic.get_namespace(client.id)
+    )
+  end,
+  settings = {
+    bacon_ls = {
+      backend = 'cargo',
+      cargo = {
+        command = 'check',
+        separateChildDiagnostics = true,
+        updateOnInsertDebounceMillis = 500,
+      },
+    },
+  },
+})
+vim.lsp.enable('bacon-ls')
+
+vim.diagnostic.config({ update_in_insert = true })
